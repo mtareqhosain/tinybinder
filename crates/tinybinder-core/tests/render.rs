@@ -71,10 +71,12 @@ fn links_toc_and_images() {
     assert!(out.html.contains("id=\"h-a-b\""), "{}", out.html);
     assert!(out.html.contains("#doc/0000000000000001"));
     assert!(out.html.contains("href=\"#h-a-b\""));
-    assert!(
-        out.html
-            .contains("tinybinder-asset://localhost/%2Fdocs%2Fsub%2Fp%2Epng")
-    );
+    let image = if cfg!(windows) {
+        "http://tinybinder-asset.localhost/%5Cdocs%5Csub%5Cp%2Epng"
+    } else {
+        "tinybinder-asset://localhost/%2Fdocs%2Fsub%2Fp%2Epng"
+    };
+    assert!(out.html.contains(image), "{}", out.html);
     assert_eq!(
         out.warnings,
         vec![RenderWarning::BrokenLink {

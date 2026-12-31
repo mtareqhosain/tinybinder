@@ -106,7 +106,7 @@ impl Hub {
         if !plain {
             return Err(CoreError::Invalid("use a plain relative file name".into()));
         }
-        let path = base.join(&rel);
+        let path = base.join(crate::library::normalize(&rel));
         // Check the nearest existing folder before creating any, to reject symlinks.
         let existing = path
             .ancestors()

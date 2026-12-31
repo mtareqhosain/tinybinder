@@ -144,6 +144,7 @@ fn word_documents_read_back_as_markdown() {
 }
 
 #[test]
+#[cfg(target_os = "macos")] // uses the system textutil
 fn rtf_is_converted() {
     let dir = tempfile::tempdir().unwrap();
     fs::write(dir.path().join("n.rtf"), r"{\rtf1\ansi Hello \b world\b0 }").unwrap();
