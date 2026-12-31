@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo install tauri-cli --version "^2" --locked
+      - run: cargo tauri build --bundles dmg
+      - run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes target/release/bundle/dmg/*.dmg
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TinyBinder</title>
+  <link rel="stylesheet" href="math.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/editor.js" defer></script>
+  <script src="js/save.js" defer></script>
+  <script src="js/tables.js" defer></script>
+  <script src="js/word.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/pdf.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+  <script src="js/keys.js" defer></script>
+  <script src="js/open.js" defer></script>
+  <script src="js/find.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/vim.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <nav id="ui-side">
+    <div class="brand">
+      <strong>TinyBinder</strong>
+      <button id="ui-new" type="button" class="icon" title="New file (⌘N)" aria-label="New file (⌘N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6"/></svg></button>
+      <button id="ui-open" type="button" class="icon" title="Open file (⌘O)" aria-label="Open file (⌘O)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></button>
+      <button id="ui-add" type="button" class="icon" title="Add folder" aria-label="Add folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 10v6M9 13h6"/></svg></button>
+      <button id="ui-format-tool" type="button" class="icon" title="Format JSON or YAML" aria-label="Format JSON or YAML"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg></button>
+      <button id="ui-theme" type="button" class="icon" title="Theme" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg></button>
+      <button id="ui-settings" type="button" class="icon" title="Settings (⌘,)" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0zM12 17a2 2 0 1 0-4 0 2 2 0 1 0 4 0z"/></svg></button>
+    </div>
+    <div class="search">
+      <input id="ui-search" type="search" placeholder="Search documents" autocomplete="off" spellcheck="false">
+      <kbd>⌘K</kbd>
+    </div>
+    <div id="ui-results" hidden></div>
+    <div id="ui-scrollside">
+      <div id="ui-shortcuts"></div>
+      <div id="ui-tree"></div>
+    </div>
+  </nav>
+  <main id="ui-main">
+    <div id="ui-tabs" role="tablist"></div>
+    <header id="ui-bar">
+      <button id="ui-back" type="button" class="icon" title="Back (⌘[)" aria-label="Back (⌘[)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button id="ui-forward" type="button" class="icon" title="Forward (⌘])" aria-label="Forward (⌘])"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      <div class="heading"><span id="ui-title"></span><small id="ui-crumb"></small></div>
+      <button id="ui-pin" type="button" class="icon" title="Pin" aria-label="Pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1-5.6 3.1 1.2-6.2L3 9.5l6.3-.8z"/></svg></button>
+      <button id="ui-edit" type="button" class="tool" title="Edit (⌘E)" aria-label="Edit (⌘E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>Edit</span></button>
+      <button id="ui-save" type="button" class="tool" title="Save (⌘S)" aria-label="Save (⌘S)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM8 3v5h7V3M8 21v-7h8v7"/></svg><span>Save</span></button>
+      <button id="ui-history" type="button" class="tool" title="Version history" aria-label="Version history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg><span>History</span></button>
+      <button id="ui-export" type="button" class="tool" title="Export to PDF, Word or web page" aria-label="Export to PDF, Word or web page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Export</span></button>
+    </header>
+    <div id="ui-findbar" hidden>
+      <input id="ui-find" type="search" placeholder="Find in this document" autocomplete="off" spellcheck="false">
+      <span id="ui-find-count"></span>
+      <button id="ui-find-case" type="button" title="Match case">Aa</button>
+      <button id="ui-find-prev" type="button" title="Previous (⇧↵)">↑</button>
+      <button id="ui-find-next" type="button" title="Next (↵)">↓</button>
+      <button id="ui-find-close" type="button" title="Close (esc)">×</button>
+    </div>
+    <div id="ui-work">
+      <textarea id="ui-editor" spellcheck="false" hidden></textarea>
+      <div id="ui-scroll">
+        <section id="ui-welcome">
+          <h1>Welcome to TinyBinder</h1>
+          <p>Edit Markdown, JSON, YAML, CSV and text files. View Word and PDF files.</p>
+          <div class="cards">
+            <button type="button" data-do="ui-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg><b>Open a file</b><small>Markdown, JSON, YAML, CSV, Word or PDF</small></button>
+            <button type="button" data-do="ui-add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 10v6M9 13h6"/></svg><b>Add a folder</b><small>Search everything inside</small></button>
+            <button type="button" data-do="ui-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6"/></svg><b>New file</b><small>Start a note</small></button>
+          </div>
+          <p class="hint">Or drag files and folders onto this window. Press <kbd>⌘P</kbd> to jump to a document.</p>
+        </section>
+        <article id="ui-doc"></article>
+      </div>
+    </div>
+  </main>
+  <aside id="ui-info"></aside>
+  <p id="ui-status" role="status"></p>
+  <div id="ui-drop" hidden><div>Drop to open<small>A file or a folder</small></div></div>
+  <div id="ui-leader" hidden></div>
+  <dialog id="ui-dialog"></dialog>
+</body>
+</html>
