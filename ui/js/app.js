@@ -3,6 +3,9 @@
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
+const SLASH = /[\\/]/; // full paths use "\\" on Windows
+const IS_MAC = navigator.platform.startsWith("Mac");
+const command = (e) => (IS_MAC ? e.metaKey : e.ctrlKey); // ⌘ on macOS, Ctrl elsewhere
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -117,7 +120,7 @@ async function refresh() {
     box.open = true;
   }
   listing.roots.forEach((root, i) => {
-    const node = folder(String(i), root.split("/").pop() || root, tree);
+    const node = folder(String(i), root.split(SLASH).pop() || root, tree);
     node.title = root;
     const remove = el("button", { type: "button", className: "remove", textContent: "×", title: "Remove folder" });
     remove.onclick = (e) => { e.preventDefault(); invoke("remove_root", { index: i }).then(refresh, fail); };
@@ -167,7 +170,7 @@ function showResults() {
     const extra = hit.duplicates.length ? ` (+${hit.duplicates.length} identical)` : "";
     const b = el("button", { type: "button", className: i === selected ? "hit current" : "hit", title: hit.path },
       el("strong", { textContent: hit.title + extra }),
-      el("span", { className: "path", textContent: hit.path.split("/").slice(-3).join("/") }),
+      el("span", { className: "path", textContent: hit.path.split(SLASH).slice(-3).join("/") }),
       snippet);
     b.onclick = () => { selected = i; openHit(hit.id); showResults(); };
     return b;

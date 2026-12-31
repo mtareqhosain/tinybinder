@@ -66,6 +66,7 @@ pub struct DocMeta {
     /// Canonical path.
     pub path: PathBuf,
     /// Path relative to the root.
+    #[serde(serialize_with = "forward_slashes")]
     pub rel_path: PathBuf,
     /// Frontmatter title, first heading or file name.
     pub title: String,
@@ -175,4 +176,12 @@ pub struct ScanIssue {
     pub path: PathBuf,
     /// Reason.
     pub msg: String,
+}
+
+fn forward_slashes<S: Serializer>(path: &std::path::Path, s: S) -> Result<S::Ok, S::Error> {
+    if cfg!(windows) {
+        s.serialize_str(&path.to_string_lossy().replace('\\', "/"))
+    } else {
+        path.serialize(s)
+    }
 }

@@ -76,10 +76,10 @@ document.addEventListener("keydown", (e) => {
     const digit = /^Digit([1-9])$/.exec(e.code);
     if (digit) activate(Number(digit[1]) - 1);
     else LEADER.find((c) => c.code === e.code && c.shift === e.shiftKey)?.run();
-  } else if (e.metaKey && e.code === "KeyQ") {
+  } else if (command(e) && e.code === "KeyQ") {
     swallow();
     setLeader(true);
-  } else if (e.metaKey && !e.shiftKey && !e.altKey && DIRECT[e.code]) {
+  } else if (command(e) && !e.shiftKey && !e.altKey && DIRECT[e.code]) {
     swallow();
     DIRECT[e.code]();
   }

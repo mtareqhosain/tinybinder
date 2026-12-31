@@ -44,7 +44,7 @@ function updateBar() {
   showTabs();
   showWelcome();
   const meta = docs.find((d) => d.id === current);
-  $("ui-crumb").textContent = meta ? meta.path.split("/").slice(-3, -1).join(" / ") : "";
+  $("ui-crumb").textContent = meta ? meta.path.split(SLASH).slice(-3, -1).join(" / ") : "";
   $("ui-pin").disabled = !current;
   const kind = current ? kindOf(current) : "";
   $("ui-edit").disabled = !TEXT_KINDS.includes(kind) && kind !== "word";

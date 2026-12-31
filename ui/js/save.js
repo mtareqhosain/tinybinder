@@ -145,7 +145,7 @@ function searchPopup() {
       const type = hit.path.split(".").pop().toLowerCase().slice(0, 4);
       b.append(el("span", { className: "found-type", textContent: type }),
         el("strong", { textContent: hit.title }),
-        el("span", { className: "found-path", textContent: hit.path.split("/").slice(-3, -1).join(" / "), title: hit.path }),
+        el("span", { className: "found-path", textContent: hit.path.split(SLASH).slice(-3, -1).join(" / "), title: hit.path }),
         el("span", { className: "found-text" }, ...hit.snippet.map((s) => (s.hit ? el("mark", { textContent: s.text }) : s.text))));
       return b;
     }));

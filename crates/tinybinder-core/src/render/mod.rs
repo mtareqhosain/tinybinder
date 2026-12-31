@@ -18,6 +18,13 @@ use percent_encoding::{NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode
 
 use crate::{CoreError, DocId, Heading, RenderWarning};
 
+/// Address of the image protocol; Windows webviews spell custom schemes differently.
+const ASSETS: &str = if cfg!(windows) {
+    "http://tinybinder-asset.localhost/"
+} else {
+    "tinybinder-asset://localhost/"
+};
+
 /// Code blocks highlighted per document; the rest are shown plain to stay fast.
 const MAX_HIGHLIGHTED_BLOCKS: usize = 500;
 
@@ -244,7 +251,7 @@ impl Renderer {
                         let path = crate::library::normalize(&dir.join(decode(&l.url)));
                         let path = utf8_percent_encode(&path.to_string_lossy(), NON_ALPHANUMERIC)
                             .to_string();
-                        l.url = format!("tinybinder-asset://localhost/{path}");
+                        l.url = format!("{ASSETS}{path}");
                     }
                 }
                 _ => {}

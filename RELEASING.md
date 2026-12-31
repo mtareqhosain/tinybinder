@@ -5,7 +5,7 @@
 3. Run `just check`.
 4. Commit, then tag and push: `git tag v0.2.0 && git push origin main v0.2.0`.
 
-The `release` workflow builds the `.dmg` and attaches it to a draft GitHub release. Review it, then publish.
+The `release` workflow builds installers for macOS, Windows and Linux and attaches them to a draft GitHub release. Review it, then publish.
 
 The build is ad-hoc signed and not notarised, so macOS warns on first start. Removing the warning needs an Apple Developer ID.
 

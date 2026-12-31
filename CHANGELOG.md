@@ -6,6 +6,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ### Added
 
+- Installers for Windows, Linux and Intel Macs
 - JSON, JSON Lines and YAML viewer with tree, table, formatted and raw views
 - Formatter for pasted JSON or YAML
 - Editing for JSON, YAML, CSV/TSV and plain text files

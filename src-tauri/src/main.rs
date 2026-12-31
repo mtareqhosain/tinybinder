@@ -5,6 +5,7 @@
 mod assets;
 mod commands;
 mod drop;
+#[cfg(target_os = "macos")]
 mod menu;
 mod print;
 mod state;
@@ -12,19 +13,24 @@ mod state;
 use tauri::{Emitter, Manager, WindowEvent, plugin};
 
 fn main() {
-    let result = tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Only macOS gets a menu bar; its Edit menu is what makes copy and paste work there.
+    #[cfg(target_os = "macos")]
+    let builder = builder.menu(menu::build);
+    let result = builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         // The window only ever shows the bundled page.
         .plugin(
             plugin::Builder::<tauri::Wry>::new("guard")
-                .on_navigation(|_, url| url.scheme() == "tauri")
+                .on_navigation(|_, url| {
+                    url.scheme() == "tauri" || url.host_str() == Some("tauri.localhost")
+                })
                 .build(),
         )
         .register_uri_scheme_protocol("tinybinder-asset", |ctx, request| {
             assets::serve(ctx.app_handle(), &request)
         })
-        .menu(menu::build)
         // The page shows these; emitting only fails when the window is gone.
         .on_menu_event(|app, event| {
             let _ = app.emit("menu", event.id().as_ref());

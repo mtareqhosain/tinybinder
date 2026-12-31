@@ -1,6 +1,6 @@
 # TinyBinder
 
-A small, offline macOS app to read, edit and search local Markdown, JSON, YAML, CSV and text files, with a Word viewer and a PDF page editor. Rust core, Tauri 2 shell, static page. No network requests.
+A small, offline desktop app to read, edit and search local Markdown, JSON, YAML, CSV and text files, with a Word viewer and a PDF page editor. Rust core, Tauri 2 shell, static page. No network requests.
 
 ## Features
 
@@ -27,7 +27,18 @@ A small, offline macOS app to read, edit and search local Markdown, JSON, YAML, 
 
 ## Install
 
-Apple silicon Mac. Download the `.dmg` from the repository's Releases page, or build it:
+Download from the repository's Releases page:
+
+| System | File |
+|---|---|
+| macOS, Apple silicon / Intel | `.dmg` (`aarch64` / `x64`) |
+| Windows 10 or later | `-setup.exe` |
+| Debian, Ubuntu | `.deb` |
+| Fedora, openSUSE | `.rpm` |
+
+Builds are not signed by a developer account, so macOS and Windows warn on first start. On Windows and Linux, `⌘` shortcuts use Ctrl, and only `.docx` Word files open.
+
+Or build it on a Mac:
 
 ```sh
 cargo install tauri-cli just
@@ -35,7 +46,7 @@ just release
 cp -R target/release/bundle/macos/TinyBinder.app ~/Applications/
 ```
 
-Builds are ad-hoc signed and not notarised, so macOS warns about a downloaded copy. To update, quit the app and replace it; settings and history are kept.
+To update, quit the app and replace it; settings and history are kept.
 
 Settings and saved versions live in `~/Library/Application Support/io.github.mtareqhosain.tinybinder/`.
 

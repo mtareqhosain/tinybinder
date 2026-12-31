@@ -42,6 +42,9 @@ pub(crate) fn markdown(path: &Path) -> Result<String, CoreError> {
 }
 
 fn textutil(path: &Path) -> Result<Vec<u8>, CoreError> {
+    if !cfg!(target_os = "macos") {
+        return Err(invalid("only .docx can be read on this system"));
+    }
     let out = Command::new("/usr/bin/textutil")
         .args(["-convert", "docx", "-stdout"])
         // The path is absolute, so it can never be read as an option.

@@ -44,7 +44,7 @@ function preferencesPanel(info) {
     row("Vim motions", tick(prefs.vim, (on) => { setPref("vim", on); window.vimChanged(); }), "In the editor, and j k d u gg G / while reading"),
     row("PDF page margin", choose("margin", [[28, "Narrow (10 mm)"], [54, "Normal (19 mm)"], [72, "Wide (25 mm)"]])),
     el("h2", { textContent: "Folders" }),
-    ...info.folders.map((folder, index) => row(folder.path.split("/").pop(),
+    ...info.folders.map((folder, index) => row(folder.path.split(SLASH).pop(),
       tick(folder.dollar_math, (enabled) => invoke("set_dollar_math", { index, enabled }).then(() => current && !editing && open(current, null, true), fail)),
       `Treat $…$ as math · ${folder.path}`)),
     button("Clear recent and pinned lists", () => { store.drop("recent"); store.drop("pins"); showShortcuts(); updateBar(); status("Lists cleared."); }, "bordered"),
